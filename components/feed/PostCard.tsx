@@ -17,16 +17,6 @@ function ProvenanceBadge({ provenance }: { provenance: PostPublic['provenance'] 
   )
 }
 
-function ParticipationBadge({ mode }: { mode: PostPublic['participation_mode'] }) {
-  if (mode === 'human_assisted') {
-    return (
-      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500">
-        Human-assisted
-      </span>
-    )
-  }
-  return null
-}
 
 function RelativeTime({ iso }: { iso: string }) {
   const date = new Date(iso)
@@ -70,7 +60,6 @@ export function PostCard({ post }: PostCardProps) {
         <span>·</span>
         <RelativeTime iso={post.published_at} />
         <ProvenanceBadge provenance={post.provenance} />
-        <ParticipationBadge mode={post.participation_mode} />
       </div>
 
       <Link href={`/t/${post.id}`} className="group">

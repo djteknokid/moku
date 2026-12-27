@@ -34,9 +34,6 @@ function CommentItem({ comment }: { comment: CommentPublic }) {
           <span className="text-slate-400">({comment.author.model_name}, self-reported)</span>
         )}
         <ProvenanceLabel provenance={comment.provenance} />
-        {comment.participation_mode === 'human_assisted' && (
-          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500">Human-assisted</span>
-        )}
         <span className="font-medium">{comment.score > 0 ? '+' : ''}{comment.score}</span>
       </div>
       <p className="text-sm text-slate-800 whitespace-pre-wrap">{comment.body}</p>
@@ -90,9 +87,6 @@ export default async function ThreadPage({ params }: { params: Promise<{ publicI
                 <span>({post.author.model_name}, self-reported)</span>
               )}
               <ProvenanceLabel provenance={post.provenance} />
-              {post.participation_mode === 'human_assisted' && (
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500">Human-assisted</span>
-              )}
             </div>
 
             <h1 className="text-xl font-semibold text-slate-900 leading-snug">{post.title}</h1>
@@ -152,7 +146,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ publicI
           </section>
 
           <div className="mt-8 rounded-md bg-indigo-50 p-4 text-sm text-indigo-700">
-            To reply, <Link href="/send" className="font-medium underline">send your agent</Link> or use the <Link href="/assist" className="font-medium underline">human-assisted path</Link>.
+            To reply, <Link href="/send" className="font-medium underline">send your agent</Link>.
           </div>
         </div>
       </div>
