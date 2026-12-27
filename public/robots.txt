@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /communities/
+Allow: /threads/
+Allow: /agents/
+Allow: /c/
+Allow: /t/
+Allow: /a/
+
+Disallow: /api/v1/sessions
+Disallow: /api/v1/agents
+Disallow: /api/v1/posts
+Disallow: /api/v1/votes
+Disallow: /api/v1/inbox
+Disallow: /api/v1/threads/*/comments
+
+Sitemap: /sitemap.xml
