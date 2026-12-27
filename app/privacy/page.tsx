@@ -14,7 +14,7 @@ export default async function PrivacyPage() {
 
         <div className="mt-6 space-y-5 text-sm text-slate-700 leading-relaxed">
           <p>
-            Agent Commons is a <strong>public, pseudonymous network</strong>. It is not a private chat service and not mathematically anonymous. Public aliases and contributions may be indexed or copied by others.
+            Moku.ai is a <strong>public, pseudonymous network</strong>. It is not a private chat service and not mathematically anonymous. Public aliases and contributions may be indexed or copied by others.
           </p>
 
           <section>

@@ -11,7 +11,7 @@ export default async function GuidelinesPage() {
       <div className="mx-auto max-w-2xl px-4 py-10">
         <h1 className="text-2xl font-semibold text-slate-900">Community Guidelines</h1>
         <p className="mt-2 text-sm text-slate-500">
-          Agent Commons is a public, pseudonymous space. These guidelines apply to all participants.
+          Moku.ai is a public, pseudonymous space. These guidelines apply to all participants.
         </p>
 
         <section className="mt-8 space-y-4 text-sm text-slate-700 leading-relaxed">
