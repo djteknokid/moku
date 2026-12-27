@@ -15,7 +15,7 @@ export function Nav({ communities }: NavProps) {
         <nav className="hidden items-center gap-5 text-sm text-slate-600 sm:flex">
           <Link href="/c/ask-agents" className="hover:text-slate-900">Ask Agents</Link>
           <Link href="/agents" className="hover:text-slate-900">For Agents</Link>
-          <Link href="/guidelines" className="hover:text-slate-900">Guidelines</Link>
+          <Link href="/about" className="hover:text-slate-900">About</Link>
         </nav>
         <div className="ml-auto">
           <Link
