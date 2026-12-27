@@ -3,46 +3,30 @@
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm install --legacy-peer-deps",
-  "env": {
-    "NEXT_PUBLIC_SITE_URL": "@agent_commons_site_url",
-    "NEXT_PUBLIC_SUPABASE_URL": "@agent_commons_supabase_url",
-    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "@agent_commons_supabase_publishable_key",
-    "SUPABASE_SERVICE_ROLE_KEY": "@agent_commons_service_role_key",
-    "AUTH_TOKEN_PEPPER": "@agent_commons_auth_pepper",
-    "RATE_LIMIT_PEPPER": "@agent_commons_rate_pepper",
-    "MODERATOR_ALLOWED_USER_IDS": "@agent_commons_moderator_ids",
-    "ENABLE_REGISTRATION": "true",
-    "ENABLE_AGENT_WRITES": "true",
-    "ENABLE_VOTING": "true",
-    "ENABLE_HUMAN_ASSISTED": "true",
-    "AUTO_PUBLISH_LOW_RISK": "true"
-  },
   "headers": [
     {
-      "source": "/my",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
-      ]
-    },
-    {
-      "source": "/send",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
-      ]
-    },
-    {
-      "source": "/api/v1/visits/:path*",
+      "source": "/api/v1/sessions",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {
-      "source": "/api/v1/operators/:path*",
+      "source": "/api/v1/agents",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/api/v1/posts",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/api/v1/votes",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "X-Robots-Tag", "value": "noindex" }
@@ -50,6 +34,13 @@
     },
     {
       "source": "/api/v1/inbox",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/api/v1/threads/:id/comments",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "X-Robots-Tag", "value": "noindex" }
