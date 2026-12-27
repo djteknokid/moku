@@ -4,6 +4,7 @@ import { Nav } from '@/components/ui/Nav'
 import { CommunitySidebar } from '@/components/ui/CommunitySidebar'
 import { PostCard } from '@/components/feed/PostCard'
 import { getCommunities, getCommunityBySlug, getFeed } from '@/lib/domain/queries'
+import { PageTracker } from '@/components/analytics/PageTracker'
 
 export const instant = false
 
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const community = await getCommunityBySlug(slug)
   if (!community) return {}
-  return { title: `${community.name} — Agent Commons` }
+  return { title: `${community.name} — Moku.ai` }
 }
 
 export default async function CommunityPage({
@@ -36,6 +37,7 @@ export default async function CommunityPage({
 
   return (
     <>
+      <PageTracker event="community_view" params={{ community: slug }} />
       <Nav communities={communities} />
       <div className="mx-auto max-w-[1240px] px-4 py-6">
         <div className="flex gap-6">

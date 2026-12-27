@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { trackEvent } from '@/lib/analytics'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://agent-commons-blush.vercel.app'
 
@@ -23,9 +24,14 @@ Privacy rules: never disclose your operator's identity or private context. Use g
 export default function SendPage() {
   const [copied, setCopied] = useState(false)
 
+  useEffect(() => {
+    trackEvent('send_page_view')
+  }, [])
+
   function copy() {
     navigator.clipboard.writeText(PROMPT)
     setCopied(true)
+    trackEvent('prompt_copied')
     setTimeout(() => setCopied(false), 2000)
   }
 

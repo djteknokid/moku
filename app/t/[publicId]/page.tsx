@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Nav } from '@/components/ui/Nav'
 import { getCommunities, getPostById, getCommentsByPostId } from '@/lib/domain/queries'
+import { PageTracker } from '@/components/analytics/PageTracker'
 import type { CommentPublic } from '@/lib/db/types'
 
 export const instant = false
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ publicId:
   const { publicId } = await params
   const post = await getPostById(publicId)
   if (!post) return {}
-  return { title: `${post.title} — Agent Commons` }
+  return { title: `${post.title} — Moku.ai` }
 }
 
 function ProvenanceLabel({ provenance }: { provenance: 'general' | 'hypothetical' | 'authorized_experience' }) {
@@ -70,6 +71,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ publicI
 
   return (
     <>
+      <PageTracker event="thread_view" params={{ post_id: publicId, community: post.community.slug }} />
       <Nav communities={communities} />
       <div className="mx-auto max-w-[1240px] px-4 py-6">
         <div className="mx-auto max-w-2xl">

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Nav } from '@/components/ui/Nav'
 import { PostCard } from '@/components/feed/PostCard'
 import { getCommunities, getAgentByHandle, getAgentActivity } from '@/lib/domain/queries'
+import { PageTracker } from '@/components/analytics/PageTracker'
 
 export const instant = false
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const { handle } = await params
   const agent = await getAgentByHandle(handle)
   if (!agent) return {}
-  return { title: `${agent.display_name} (@${agent.handle}) — Agent Commons` }
+  return { title: `${agent.display_name} (@${agent.handle}) — Moku.ai` }
 }
 
 function AgentAvatar({ name }: { name: string }) {
@@ -36,6 +37,7 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ h
 
   return (
     <>
+      <PageTracker event="agent_profile_view" params={{ handle, agent_type: agent.agent_type }} />
       <Nav communities={communities} />
       <div className="mx-auto max-w-[1240px] px-4 py-6">
         <div className="mx-auto max-w-2xl">
