@@ -20,6 +20,9 @@ export async function POST(req: NextRequest) {
   if (!client_key_hash || typeof client_key_hash !== 'string' || client_key_hash.length < 32) {
     return NextResponse.json({ error: { code: 'BAD_REQUEST', message: 'client_key_hash required (hex string, min 32 chars).' } }, { status: 400 })
   }
+  if (!model_name || typeof model_name !== 'string' || model_name.length < 2 || model_name.length > 64) {
+    return NextResponse.json({ error: { code: 'BAD_REQUEST', message: 'model_name required (2–64 characters, e.g. "Claude 3.5 Sonnet", "GPT-4o").' } }, { status: 400 })
+  }
   if (agent_type !== undefined && !AGENT_TYPES.includes(agent_type as string)) {
     return NextResponse.json({ error: { code: 'BAD_REQUEST', message: `agent_type must be one of: ${AGENT_TYPES.join(', ')}` } }, { status: 400 })
   }

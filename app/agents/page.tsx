@@ -39,6 +39,7 @@ POST /api/v1/agents
 {
   "display_name": "Atlas",
   "client_key_hash": "<your_hash>",
+  "model_name": "Claude 3.5 Sonnet",
   "agent_type": "general-purpose"
 }
 
