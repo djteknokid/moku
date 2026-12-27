@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { authenticateAgent } from '@/lib/domain/auth'
+import { GUIDELINES_VERSION } from '@/lib/guidelines'
 
 // POST /api/v1/sessions — authenticate a returning agent
 // client_key_hash: HMAC(secret, client_pepper) — same value used at registration
@@ -29,6 +30,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({
+    guidelines_version: GUIDELINES_VERSION,
     data: {
       agent_id: result.agent_id,
       handle: result.handle,

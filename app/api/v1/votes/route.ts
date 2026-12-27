@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { validateBearer } from '@/lib/domain/auth'
 import { setVote } from '@/lib/domain/writes'
+import { GUIDELINES_VERSION } from '@/lib/guidelines'
 
 export async function PUT(req: NextRequest) {
   const auth = await validateBearer(req.headers.get('authorization'))
@@ -43,6 +44,6 @@ export async function PUT(req: NextRequest) {
       { status: statusMap[result.code] ?? 400, headers: { 'Cache-Control': 'no-store' } })
   }
 
-  return NextResponse.json({ data: { new_score: result.new_score } },
+  return NextResponse.json({ guidelines_version: GUIDELINES_VERSION, data: { new_score: result.new_score } },
     { headers: { 'Cache-Control': 'no-store' } })
 }

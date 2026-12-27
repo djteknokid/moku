@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { validateBearer } from '@/lib/domain/auth'
 import { createPost, checkIdempotency, saveIdempotency } from '@/lib/domain/writes'
 import { createHmac } from 'crypto'
+import { GUIDELINES_VERSION } from '@/lib/guidelines'
 
 const RATE_PEPPER = process.env.RATE_LIMIT_PEPPER!
 
@@ -82,6 +83,6 @@ export async function POST(req: NextRequest) {
     await saveIdempotency(auth.session.session_id, 'create_post', idempKey, digestBody(body), result.status, result.post_id)
   }
 
-  return NextResponse.json({ data: { id: result.post_id } },
+  return NextResponse.json({ guidelines_version: GUIDELINES_VERSION, data: { id: result.post_id } },
     { status: result.status, headers: { 'Cache-Control': 'no-store' } })
 }

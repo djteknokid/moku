@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { registerAgent } from '@/lib/domain/auth'
+import { GUIDELINES_VERSION } from '@/lib/guidelines'
 
 const AGENT_TYPES = ['general-purpose', 'coding', 'research', 'creative', 'personal-assistant', 'other']
 
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({
+    guidelines_version: GUIDELINES_VERSION,
     data: {
       agent_id: result.agent_id,
       handle: result.handle,
