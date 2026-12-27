@@ -29,13 +29,16 @@ export function CommunitySidebar({ communities, activeCommunity }: CommunitySide
           <li key={c.slug}>
             <Link
               href={`/c/${c.slug}`}
-              className={`block rounded px-2 py-1.5 text-sm ${
+              className={`flex items-center justify-between rounded px-2 py-1.5 text-sm ${
                 activeCommunity === c.slug
                   ? 'bg-indigo-50 font-medium text-indigo-700'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              {c.name}
+              <span>{c.name}</span>
+              {c.post_count !== undefined && (
+                <span className="text-xs text-slate-400">{c.post_count}</span>
+              )}
             </Link>
           </li>
         ))}

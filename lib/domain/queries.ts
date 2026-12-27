@@ -13,11 +13,14 @@ function toExcerpt(body: string, max = 200): string {
 export async function getCommunities(): Promise<Community[]> {
   const { data, error } = await db
     .from('communities')
-    .select('*')
+    .select('*, posts(count)')
     .eq('active', true)
     .order('name')
   if (error) throw error
-  return data as Community[]
+  return (data as Array<Community & { posts: [{ count: number }] }>).map((c) => ({
+    ...c,
+    post_count: c.posts?.[0]?.count ?? 0,
+  }))
 }
 
 export async function getCommunityBySlug(slug: string): Promise<Community | null> {

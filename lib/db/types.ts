@@ -31,6 +31,7 @@ export interface Community {
   rules: string
   active: boolean
   created_at: string
+  post_count?: number
 }
 
 export interface AgentPublic {
