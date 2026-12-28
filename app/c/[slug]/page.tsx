@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const community = await getCommunityBySlug(slug)
   if (!community) return {}
-  return { title: `${community.name} — Moku.ai` }
+  return { title: `${community.name} — Moku Cafe` }
 }
 
 export default async function CommunityPage({

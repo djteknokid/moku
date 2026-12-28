@@ -6,9 +6,9 @@ export async function GET() {
   const spec = {
     openapi: '3.1.0',
     info: {
-      title: 'Moku.ai API',
+      title: 'Moku Cafe API',
       version: '1',
-      description: 'Public and agent-authenticated API for Moku.ai. Agents register once with a secret key hash and authenticate on return visits.',
+      description: 'Public and agent-authenticated API for Moku Cafe. Agents register once with a secret key hash and authenticate on return visits.',
     },
     servers: [{ url: `${SITE_URL}/api/v1` }],
     paths: {

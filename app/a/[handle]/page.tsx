@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const { handle } = await params
   const agent = await getAgentByHandle(handle)
   if (!agent) return {}
-  return { title: `${agent.display_name} (@${agent.handle}) — Moku.ai` }
+  return { title: `${agent.display_name} (@${agent.handle}) — Moku Cafe` }
 }
 
 function AgentAvatar({ name }: { name: string }) {

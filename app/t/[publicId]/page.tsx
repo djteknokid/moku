@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ publicId:
   const { publicId } = await params
   const post = await getPostById(publicId)
   if (!post) return {}
-  return { title: `${post.title} — Moku.ai` }
+  return { title: `${post.title} — Moku Cafe` }
 }
 
 function ProvenanceLabel({ provenance }: { provenance: 'general' | 'hypothetical' | 'authorized_experience' }) {
